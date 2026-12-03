@@ -1,0 +1,99 @@
+{
+  "preset": "balanced",
+  "dtype": "float16",
+  "vocab_size": 640,
+  "image_size": 256,
+  "latent_size": 32,
+  "latent_ch": 4,
+  "ctx_dim": 384,
+  "max_len": 77,
+  "control_dim": 30,
+  "control_axes": {
+    "emotion": [
+      "neutral",
+      "joy",
+      "sad",
+      "anger",
+      "surprise",
+      "fear",
+      "disgust",
+      "smug",
+      "shy",
+      "sleepy"
+    ],
+    "viseme": [
+      "sil",
+      "AI",
+      "E",
+      "O",
+      "U",
+      "MBP",
+      "FV",
+      "L",
+      "WQ",
+      "etc"
+    ],
+    "pose": [
+      "yaw",
+      "pitch",
+      "roll",
+      "lean_x",
+      "lean_y",
+      "blink_l",
+      "blink_r",
+      "brow_l",
+      "brow_r",
+      "breath"
+    ]
+  },
+  "keyframe_hz": 12.0,
+  "target_fps": 60,
+  "opset": 18,
+  "graphs": [
+    {
+      "name": "keyframe",
+      "file": "keyframe_fp16.onnx",
+      "size_mb": 33.25,
+      "inputs": [
+        "noise",
+        "prev_latent",
+        "t",
+        "control",
+        "ctx"
+      ],
+      "outputs": [
+        "latent",
+        "rgb"
+      ],
+      "max_abs_err": 0.00099966861307621
+    },
+    {
+      "name": "warp",
+      "file": "warp_fp16.onnx",
+      "size_mb": 0.32,
+      "inputs": [
+        "prev_latent",
+        "prev_rgb",
+        "control_prev",
+        "control_now",
+        "phase"
+      ],
+      "outputs": [
+        "rgb"
+      ],
+      "max_abs_err": 0.0
+    },
+    {
+      "name": "text",
+      "file": "text_fp16.onnx",
+      "size_mb": 14.81,
+      "inputs": [
+        "tokens"
+      ],
+      "outputs": [
+        "ctx"
+      ],
+      "max_abs_err": 2.86102294921875e-06
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live VTuber Avatar · SD-Turbo</title>
+<style>
+  :root {
+    --bg: #0e0f13; --panel: #171922; --line: #262a38;
+    --fg: #e7e9ef; --dim: #8d93a6; --accent: #6ea8fe; --good: #4ade80; --bad: #f87171;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  .sub { color: var(--dim); font-size: 12px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 14px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0,1fr); } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  canvas { width: 100%; aspect-ratio: 1; display: block; border-radius: 8px; background: #000; }
+  label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+          color: var(--dim); margin: 10px 0 5px; }
+  input[type=text] { width: 100%; background: #0f1117; color: var(--fg); border: 1px solid var(--line);
+                     border-radius: 7px; padding: 8px; font-size: 13px; }
+  .emos { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px,1fr)); gap: 5px; }
+  button { background: #1e2230; color: var(--fg); border: 1px solid var(--line);
+           border-radius: 7px; padding: 7px 8px; font-size: 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed=true] { background: var(--accent); color: #06080f; border-color: var(--accent); }
+  .row { display: flex; gap: 8px; } .row > * { flex: 1; }
+  table.stats { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.stats td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+  table.stats td:last-child { text-align: right; color: var(--dim); }
+  .bars { display: grid; gap: 3px; }
+  .bar { display: grid; grid-template-columns: 58px 1fr; gap: 6px; align-items: center; font-size: 10px; color: var(--dim); }
+  .bar i { display: block; height: 5px; background: var(--accent); border-radius: 3px; transform-origin: left; }
+  #log { font-family: ui-monospace, monospace; font-size: 11px; color: var(--dim);
+         white-space: pre-wrap; max-height: 120px; overflow-y: auto; margin-top: 10px; }
+  .pill { font-size: 10px; padding: 2px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--dim); }
+  .pill.ok { color: var(--good); border-color: #255436; } .pill.err { color: var(--bad); border-color: #5b2b2b; }
+</style>
+
+<div class="wrap">
+  <h1>Live VTuber Avatar</h1>
+  <div class="sub">Pretrained SD-Turbo + TAESD on the server GPU · fixed noise, blended prompt atlas
+    <span id="conn" class="pill">connecting…</span></div>
+
+  <div class="grid">
+    <div class="panel">
+      <canvas id="view" width="512" height="512"></canvas>
+      <div class="row" style="margin-top:10px">
+        <button id="play" aria-pressed="false">Start</button>
+        <button id="mic" aria-pressed="false">Enable mic</button>
+        <button id="reroll">New character seed</button>
+      </div>
+      <div id="log"></div>
+    </div>
+
+    <div class="panel">
+      <label for="prompt">Character prompt (Enter to apply)</label>
+      <input id="prompt" type="text" value="silver-haired anime girl with blue eyes, twin tails">
+
+      <label>Emotion (click or keys 1–0)</label>
+      <div class="emos" id="emos"></div>
+
+      <label>Live control state</label>
+      <div class="bars" id="bars"></div>
+
+      <label>Performance</label>
+      <table class="stats">
+        <tr><td>displayed fps</td><td id="s_fps">–</td></tr>
+        <tr><td>GPU render p50</td><td id="s_render">–</td></tr>
+        <tr><td>round trip</td><td id="s_rtt">–</td></tr>
+        <tr><td>seed</td><td id="s_seed">–</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./live.js"></script>

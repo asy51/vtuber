@@ -1,0 +1,33 @@
+[project]
+name = "vtuber"
+version = "0.1.0"
+description = "Live VTuber avatars from a distilled latent diffusion model, at 60fps on a phone GPU"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy",
+    "pillow",
+    "einops",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+distill = ["diffusers>=0.31", "transformers>=4.44", "accelerate", "safetensors"]
+export = ["onnx", "onnxruntime", "onnxscript"]
+live = ["diffusers>=0.31", "transformers>=4.44", "accelerate", "safetensors", "websockets>=13"]
+drivers = ["sounddevice", "soundfile", "opencv-python", "websockets"]
+
+[project.scripts]
+vtuber-bench = "vtuber.bench.cli:main"
+vtuber-distill = "vtuber.distill.train:main"
+vtuber-export = "vtuber.export.onnx_export:main"
+vtuber-serve = "vtuber.runtime.serve:main"
+vtuber-live = "vtuber.live.server:main"
+vtuber-atlas = "vtuber.live.atlas:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vtuber"]

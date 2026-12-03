@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f13">
+<title>VTuber Avatar</title>
+<style>
+  :root {
+    --bg: #0e0f13; --panel: #171922; --line: #262a38;
+    --fg: #e7e9ef; --dim: #8d93a6; --accent: #6ea8fe; --good: #4ade80; --bad: #f87171;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  .sub { color: var(--dim); font-size: 12px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: minmax(0,1fr) 290px; gap: 14px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0,1fr); } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .stage { position: relative; border-radius: 8px; overflow: hidden; background: #000; }
+  canvas { width: 100%; aspect-ratio: 1; display: block; }
+  .stage:fullscreen { display: grid; place-items: center; background: var(--chroma, #000); }
+  .stage:fullscreen canvas { width: min(100vw, 100vh); }
+  label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+          color: var(--dim); margin: 10px 0 5px; }
+  select { width: 100%; background: #0f1117; color: var(--fg); border: 1px solid var(--line);
+           border-radius: 7px; padding: 8px; font-size: 13px; }
+  .emos { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px,1fr)); gap: 5px; }
+  button { background: #1e2230; color: var(--fg); border: 1px solid var(--line);
+           border-radius: 7px; padding: 9px 8px; font-size: 13px; cursor: pointer; touch-action: manipulation; }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed=true] { background: var(--accent); color: #06080f; border-color: var(--accent); }
+  .row { display: flex; gap: 8px; margin-top: 10px; } .row > * { flex: 1; }
+  table.stats { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.stats td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+  table.stats td:last-child { text-align: right; color: var(--dim); }
+  .meter { height: 5px; background: #0f1117; border-radius: 3px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; background: var(--accent); }
+  #log { font-family: ui-monospace, monospace; font-size: 11px; color: var(--dim);
+         white-space: pre-wrap; max-height: 90px; overflow-y: auto; margin-top: 10px; }
+  .hint { font-size: 11px; color: var(--dim); margin-top: 6px; }
+</style>
+
+<div class="wrap">
+  <h1>VTuber Avatar</h1>
+  <div class="sub">Sprites pre-rendered by SD-Turbo · composited on this device at display rate</div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="stage" id="stage"><canvas id="view" width="512" height="512"></canvas></div>
+      <div class="row">
+        <button id="mic" aria-pressed="false">Enable mic</button>
+        <button id="full">Fullscreen</button>
+      </div>
+      <div id="log"></div>
+    </div>
+
+    <div class="panel">
+      <label for="char">Character</label>
+      <select id="char"></select>
+      <div class="hint">New characters: <code>vtuber-atlas "your prompt"</code> on the Mac or PC.</div>
+
+      <label>Emotion (tap, or keys 1–0)</label>
+      <div class="emos" id="emos"></div>
+
+      <label>Mouth</label>
+      <div class="meter"><i id="mouthm"></i></div>
+
+      <label>Performance</label>
+      <table class="stats">
+        <tr><td>fps</td><td id="s_fps">–</td></tr>
+        <tr><td>draw p50</td><td id="s_draw">–</td></tr>
+        <tr><td>frame budget</td><td id="s_budget">–</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./avatar.js"></script>

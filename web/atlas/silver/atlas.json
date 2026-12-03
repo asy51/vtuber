@@ -1,0 +1,360 @@
+{
+ "identity": "silver-haired anime girl with blue eyes, twin tails",
+ "seed": 3,
+ "size": 512,
+ "emotions": {
+  "neutral": {
+   "base": "neutral/base.jpg",
+   "eyes": [
+    [
+     196.0,
+     192.0
+    ],
+    [
+     320.0,
+     190.0
+    ]
+   ],
+   "mouth": [
+    258.0,
+    308.8
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "neutral/mouth_open.png",
+     "x": 190,
+     "y": 257
+    },
+    "mouth_round": {
+     "file": "neutral/mouth_round.png",
+     "x": 190,
+     "y": 257
+    },
+    "eyes_closed": {
+     "file": "neutral/eyes_closed.png",
+     "x": 145,
+     "y": 151
+    }
+   },
+   "blink_white": 0.0
+  },
+  "joy": {
+   "base": "joy/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     190.0
+    ],
+    [
+     318.0,
+     190.0
+    ]
+   ],
+   "mouth": [
+    257.5,
+    304.95
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "joy/mouth_open.png",
+     "x": 194,
+     "y": 255
+    },
+    "mouth_round": {
+     "file": "joy/mouth_round.png",
+     "x": 193,
+     "y": 255
+    },
+    "eyes_closed": {
+     "file": "joy/eyes_closed.png",
+     "x": 147,
+     "y": 152
+    }
+   },
+   "blink_white": 0.0
+  },
+  "sad": {
+   "base": "sad/base.jpg",
+   "eyes": [
+    [
+     196.0,
+     191.0
+    ],
+    [
+     325.0,
+     191.0
+    ]
+   ],
+   "mouth": [
+    260.5,
+    313.55
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "sad/mouth_open.png",
+     "x": 190,
+     "y": 260
+    },
+    "mouth_round": {
+     "file": "sad/mouth_round.png",
+     "x": 190,
+     "y": 260
+    },
+    "eyes_closed": {
+     "file": "sad/eyes_closed.png",
+     "x": 142,
+     "y": 150
+    }
+   },
+   "blink_white": 0.0
+  },
+  "anger": {
+   "base": "anger/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     192.0
+    ],
+    [
+     322.0,
+     191.0
+    ]
+   ],
+   "mouth": [
+    259.5,
+    310.25
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "anger/mouth_open.png",
+     "x": 191,
+     "y": 258
+    },
+    "mouth_round": {
+     "file": "anger/mouth_round.png",
+     "x": 191,
+     "y": 258
+    },
+    "eyes_closed": {
+     "file": "anger/eyes_closed.png",
+     "x": 145,
+     "y": 152
+    }
+   },
+   "blink_white": 0.0
+  },
+  "surprise": {
+   "base": "surprise/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     192.0
+    ],
+    [
+     324.0,
+     192.0
+    ]
+   ],
+   "mouth": [
+    260.5,
+    312.65
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "surprise/mouth_open.png",
+     "x": 199,
+     "y": 260
+    },
+    "mouth_round": {
+     "file": "surprise/mouth_round.png",
+     "x": 191,
+     "y": 260
+    },
+    "eyes_closed": {
+     "file": "surprise/eyes_closed.png",
+     "x": 144,
+     "y": 152
+    }
+   },
+   "blink_white": 0.0
+  },
+  "fear": {
+   "base": "fear/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     191.0
+    ],
+    [
+     320.0,
+     190.0
+    ]
+   ],
+   "mouth": [
+    258.5,
+    307.35
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "fear/mouth_open.png",
+     "x": 191,
+     "y": 256
+    },
+    "mouth_round": {
+     "file": "fear/mouth_round.png",
+     "x": 192,
+     "y": 256
+    },
+    "eyes_closed": {
+     "file": "fear/eyes_closed.png",
+     "x": 146,
+     "y": 151
+    }
+   },
+   "blink_white": 0.0
+  },
+  "disgust": {
+   "base": "disgust/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     192.0
+    ],
+    [
+     323.0,
+     191.0
+    ]
+   ],
+   "mouth": [
+    260.0,
+    311.2
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "disgust/mouth_open.png",
+     "x": 203,
+     "y": 259
+    },
+    "mouth_round": {
+     "file": "disgust/mouth_round.png",
+     "x": 198,
+     "y": 259
+    },
+    "eyes_closed": {
+     "file": "disgust/eyes_closed.png",
+     "x": 145,
+     "y": 151
+    }
+   },
+   "blink_white": 0.0
+  },
+  "smug": {
+   "base": "smug/base.jpg",
+   "eyes": [
+    [
+     197.0,
+     193.0
+    ],
+    [
+     319.0,
+     192.0
+    ]
+   ],
+   "mouth": [
+    258.0,
+    308.4
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "smug/mouth_open.png",
+     "x": 191,
+     "y": 258
+    },
+    "mouth_round": {
+     "file": "smug/mouth_round.png",
+     "x": 191,
+     "y": 258
+    },
+    "eyes_closed": {
+     "file": "smug/eyes_closed.png",
+     "x": 146,
+     "y": 153
+    }
+   },
+   "blink_white": 0.0
+  },
+  "shy": {
+   "base": "shy/base.jpg",
+   "eyes": [
+    [
+     196.0,
+     192.0
+    ],
+    [
+     320.0,
+     191.0
+    ]
+   ],
+   "mouth": [
+    258.0,
+    309.3
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "shy/mouth_open.png",
+     "x": 190,
+     "y": 258
+    },
+    "mouth_round": {
+     "file": "shy/mouth_round.png",
+     "x": 190,
+     "y": 258
+    },
+    "eyes_closed": {
+     "file": "shy/eyes_closed.png",
+     "x": 144,
+     "y": 152
+    }
+   },
+   "blink_white": 0.0
+  },
+  "sleepy": {
+   "base": "sleepy/base.jpg",
+   "eyes": [
+    [
+     196.0,
+     192.0
+    ],
+    [
+     320.0,
+     190.0
+    ]
+   ],
+   "mouth": [
+    258.0,
+    308.8
+   ],
+   "layers": {
+    "mouth_open": {
+     "file": "sleepy/mouth_open.png",
+     "x": 194,
+     "y": 257
+    },
+    "mouth_round": {
+     "file": "sleepy/mouth_round.png",
+     "x": 190,
+     "y": 257
+    },
+    "eyes_closed": {
+     "file": "sleepy/eyes_closed.png",
+     "x": 144,
+     "y": 151
+    }
+   },
+   "blink_white": 0.001
+  }
+ },
+ "model": "stabilityai/sd-turbo + taesd",
+ "build_s": 4.0,
+ "device": "cuda"
+}
